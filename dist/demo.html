@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Patang — Gameplay demo</title>
+<meta name="theme-color" content="#241049">
+<meta name="description" content="See how to loop fireflies, flip a storm cloud and light up Jaipur in a 28-second demonstration of Patang.">
+<link rel="icon" type="image/svg+xml" href="patang.svg">
+<link rel="stylesheet" href="game.css">
+<style>
+body{display:grid;align-items:center;justify-items:center;background:linear-gradient(#140839a8,#19083752),url(sky.webp) center bottom/cover;overflow:auto;touch-action:pan-y}
+article{width:min(94vw,1250px,calc((100dvh - 130px)*16/9));min-width:min(310px,94vw);margin:16px auto}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+a{text-decoration:none}
+header img{max-width:clamp(125px,25vw,214px);width:auto;max-height:10vh;display:block}
+header .primary{display:inline-flex;align-items:center;justify-content:center;font-size:clamp(18px,3vmin,26px);padding:0 1em}
+video{width:100%;display:block;aspect-ratio:16/9;box-shadow:0 4px 0 3px #290a37,0 12px 38px #15052866;border:2px solid #ffdb82;background:#280e3f;border-radius:14px;touch-action:auto}
+@media(max-height:460px){header{margin-bottom:10px}article{width:min(96vw,calc((100dvh - 88px)*16/9));margin:8px auto}}
+</style>
+</head>
+<body>
+<article>
+<header><a href="./" aria-label="Patang home"><img src="logo.webp" alt="Patang"></a><a class="primary" href="./">Play Patang</a></header>
+<video aria-label="Patang gameplay demo. The kite catches fireflies, turns a storm into blue fireflies and lights the 30 lanterns." src="Patang-Demo.mp4" preload="metadata" controls playsinline poster="cover.webp">
+<a href="Patang-Demo.mp4">Watch the demo</a>
+</video>
+</article>
+</body>
+</html>

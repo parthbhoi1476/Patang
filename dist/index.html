@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#261043">
+<meta name="description" content="Fly a paper kite and draw loops around 30 fireflies to light up Jaipur in 60 seconds. An arcade game for touch and mouse.">
+<meta property="og:title" content="Patang — Loop the light">
+<meta property="og:description" content="Catch 30 fireflies with your kite string before night falls. How many can you loop in one stroke?">
+<meta property="og:image" content="https://patang-sky-loops.giftedheron3.chatgpt.site/cover.webp">
+<title>Patang — Loop the light</title>
+<link rel="icon" type="image/svg+xml" href="patang.svg">
+<link rel="preload" as="font" href="nunito.ttf" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="game.css">
+<script src="flight.js" defer></script>
+<script src="paint.js" defer></script>
+<script src="game.js" defer></script>
+</head>
+<body data-screen="home">
+<svg aria-hidden="true" height="0" width="0" style="position:absolute">
+<defs>
+<symbol id="glyph-cup" viewBox="0 0 24 24"><path d="M6.5 4V3h11v2.5H22C22 10 20 13 16.2 13.5A5 5 0 0 1 13 16v3h4l1 2H6l1-2h4v-3a5 5 0 0 1-3.2-2.5C4 13 2 10 2 5.5h4.5zM6.6 7.4H4.2Q4.6 10 7 11.3zM17.4 7.4l-.5 3.9q2.5-1.3 2.9-3.9z" fill="currentColor" fill-rule="evenodd"/><path d="m12 5.3 1.1 2.2 2.4.3-1.8 1.8.4 2.3-2.1-1.1-2.2 1.1.4-2.3-1.7-1.8 2.4-.3Z" fill="#823921"/></symbol>
+<symbol id="glyph-sound" viewBox="0 0 24 24"><path d="M2.5 9h4L12 4v16l-5.5-5h-4z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 8q4 4 0 8m3-11q6.7 7 0 14"/></symbol>
+<symbol id="glyph-mute" viewBox="0 0 24 24"><path d="M2 9h4l5-5v16l-5-5H2z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m16 9 6 6m-6 0 6-6"/></symbol>
+<symbol id="glyph-full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="glyph-exit" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4M4 15h5v5m6 0v-5h5"/></symbol>
+<symbol id="glyph-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="5"/></symbol>
+<symbol id="glyph-play" viewBox="0 0 24 24"><path d="M4 4Q4 .5 7 2L21 10Q24 12 21 14L7 22Q4 23.5 4 20Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="glyph-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><path d="M8.9 9.1c0-4 6.3-4 6.3 0 0 3-3.2 2.5-3.2 4.8m0 3.4v.1"/></symbol>
+<symbol id="glyph-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4m-8 9 2.5 2 5-5"/></symbol>
+<symbol id="glyph-cross" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6" stroke-width="3"/></symbol>
+<symbol id="glyph-time" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5"/><path d="M12 8v5l3 2M10 2h4"/></symbol>
+<symbol id="glyph-home" viewBox="0 0 24 24"><path d="m2 11 10-9 10 9m-17-2v12h5v-7h4v7h5V9"/></symbol>
+<symbol id="glyph-again" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.4 8.4 0 1 1-.2 5"/></symbol>
+<symbol id="glyph-share" viewBox="0 0 24 24"><path d="m9 8 3-3 3 3M12 15V5M7 11H4v10h16V11h-3"/></symbol>
+<symbol id="glyph-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+<symbol id="glyph-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" stroke-width="3.5"/></symbol>
+<symbol id="glyph-bolt" viewBox="0 0 24 24"><path d="M14 2 4 13h7l-1 9 10-12h-7Z" fill="currentColor"/></symbol>
+</defs>
+</svg>
+<main id="game">
+  <div id="scene"></div>
+  <div id="cover"></div>
+  <canvas id="sky" aria-label="Kite flying area. Use your finger or mouse to draw a loop around fireflies." role="img"></canvas>
+  <section class="top" id="homeBar">
+    <div class="pill best"><svg class="icon"><use href="#glyph-cup"/></svg>Best <strong id="best">0</strong></div>
+    <div class="quick">
+      <button class="pill" id="kites" aria-label="Choose a kite"><img src="patang.svg" alt="">Kites</button>
+      <button class="round speaker" aria-label="Mute sound"><svg class="icon"><use href="#glyph-sound"/></svg></button>
+      <button class="round" id="fullscreen" aria-label="Full screen"><svg class="icon"><use href="#glyph-full"/></svg></button>
+    </div>
+  </section>
+  <section id="menu">
+    <h1><img alt="Patang" src="logo.webp" draggable="false" fetchpriority="high"></h1>
+    <p class="goal">Loop <b>30</b> fireflies in <b>60</b> seconds</p>
+    <button class="primary" id="play"><svg class="icon"><use href="#glyph-play"/></svg>Play</button>
+    <nav>
+      <button class="pill" id="daily"><svg class="icon"><use href="#glyph-calendar"/></svg>Daily flight</button>
+      <button class="pill" id="helpBtn"><svg class="icon"><use href="#glyph-help"/></svg>How to play</button>
+    </nav>
+  </section>
+  <section id="hud" hidden>
+    <div class="top">
+      <div class="scorebox"><div id="mode">Score</div><div id="score">0</div></div>
+      <div class="flight">
+        <div class="meter"><span id="meterFill"></span><div><canvas id="bug" width="80" height="80"></canvas><b id="caught">0</b><i>/</i><span id="target">30</span></div></div>
+        <div class="clock"><svg class="icon"><use href="#glyph-time"/></svg><span id="clock">1:00</span></div>
+      </div>
+      <div class="quick">
+        <button class="round speaker" aria-label="Mute sound"><svg class="icon"><use href="#glyph-sound"/></svg></button>
+        <button class="round" id="pauseBtn" aria-label="Pause game"><svg class="icon"><use href="#glyph-pause"/></svg></button>
+      </div>
+    </div>
+    <div id="combo" hidden><span id="multi"></span><div><div id="comboBar"></div></div></div>
+    <div id="hint"><strong></strong><span></span></div>
+    <div id="banner" role="status"><strong></strong><span></span></div>
+  </section>
+  <div id="flash"></div>
+  <dialog id="sheet" aria-labelledby="heading">
+    <div id="panel"></div>
+  </dialog>
+  <audio id="song" preload="none" loop src="dusk.mp3"></audio>
+  <noscript>Enable JavaScript to play Patang.</noscript>
+</main>
+</body></html>
